@@ -1,10 +1,3 @@
-"""Event Hub serialization helpers.
- 
-The output binding in function_app.py only needs a list of strings, so the SDK is not
-required there. send_to_event_hub() is also provided for when you want to send
-directly from the local CLI.
-"""
- 
 from __future__ import annotations
  
 import json
@@ -25,16 +18,11 @@ def _default(value: Any) -> str:
  
  
 def to_event_messages(rows: Sequence[dict[str, Any]]) -> list[str]:
-    """Serialize into one JSON string per hospital (avoids the message size limit)."""
     return [json.dumps(row, ensure_ascii=False, default=_default) for row in rows]
  
  
 def decode_event_hub_messages(events: Iterable[Any]) -> list[dict[str, Any]]:
-    """Decode a list of EventHubEvent objects into a list of dicts.
- 
-    Even if a single event contains an array (batch send), it is flattened before returning.
-    Messages that fail JSON parsing are skipped with only a warning log.
-    """
+
     rows: list[dict[str, Any]] = []
     for event in events:
         try:
@@ -60,7 +48,7 @@ def decode_event_hub_messages(events: Iterable[Any]) -> list[dict[str, Any]]:
  
  
 def send_to_event_hub(rows: Sequence[dict[str, Any]]) -> int:
-    """Send directly to Event Hub from local/CLI (substitute for the Functions output binding)."""
+
     from azure.eventhub import EventData, EventHubProducerClient
  
     settings = get_settings()
