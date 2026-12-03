@@ -161,7 +161,7 @@ Each request goes through 6 stages in order. The `pipeline` field in the respons
    | General | 50 | 30 (20+10) | 10 | 7 | 3 |
    | Severe | 30 | 40 (25+15) | 20 | 7 | 3 |
 
-6. **Top 3 · Best** — only the #1 Grade-A hospital gets the `Best` label.
+6. **Top 3 · Best** — only the #1 hospital gets the `Best` label.
 
 ```bash
 # Self-check (verifies rules only, without pytest)
