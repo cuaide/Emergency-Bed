@@ -1,6 +1,6 @@
 ## 시연 영상
 
-[▶ 시연 영상 보기](./Demo/demo.mp4)
+[▶ Watch Demo video](./Demo/demo.mp4)
 
 The collector functions keep **API calling/parsing** separate from **DB loading**, so the same code is reused across execution environments.
 
