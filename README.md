@@ -165,11 +165,6 @@ Each request goes through 6 stages in order. The `pipeline` field in the respons
    **If there is no Grade-A hospital, no Best is assigned at all** (`has_best: false`).
    Unsuitable hospitals are never added just to fill out the count.
 
-
-The criteria differ in severe mode. If the required treatment resources are available, a hospital is not deprioritized even when beds are zero or negative; it only receives a penalty. Waiting lines can shrink, but missing treatment resources won't appear.
-
-"Severe" here is not a confirmed KTAS classification made by medical staff; it is **this service's safety policy for changing the priority of search results.** The response's `mode.disclaimer` contains this same statement, so it must be displayed on screen as-is.
-
 ```bash
 # Self-check (verifies rules only, without pytest)
 python -m app.recommendation_engine --test
